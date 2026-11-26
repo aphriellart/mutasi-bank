@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mutasi-bank"
+dynamic = ["version"]
+description = "Ubah mutasi rekening / e-statement bank Indonesia (BCA, Mandiri, BRI, BNI, ...) dari PDF/CSV/XLSX menjadi CSV, JSON, atau OFX."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "mutasi-bank contributors" }]
+keywords = ["bank statement", "mutasi rekening", "e-statement", "indonesia", "bca", "mandiri", "bri", "bni", "ofx", "parser"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Natural Language :: Indonesian",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["pdfplumber>=0.10"]
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3"]
+dev = ["pytest>=7", "openpyxl>=3", "matplotlib"]
+
+[project.scripts]
+mutasi = "mutasi.cli:main"
+
+[tool.hatch.version]
+path = "src/mutasi/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mutasi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+Informasi Rekening - Mutasi Rekening
+No. rekening : ,'1234567890
+Nama : ,BUDI CONTOH
+Periode : ,01/02/2026 - 28/02/2026
+Kode Mata Uang : ,Rp
+
+Tanggal Transaksi,Keterangan,Cabang,Jumlah,,Saldo
+'02/02,TRSF E-BANKING DB 0202/FTSCY/WS95031 TOKO ABC,'0000,250000.00 DB,,9750000.00
+'05/02,TRSF E-BANKING CR 0502/FTSCY/WS95031 PT CONTOH,'0000,1500000.00 CR,,11250000.00
+'05/02,BIAYA ADM,'0000,15000.00 DB,,11235000.00
+
+Saldo Awal,=,10000000.00
+Mutasi Kredit,=,1500000.00
+Mutasi Debet,=,265000.00
+Saldo Akhir,=,11235000.00
