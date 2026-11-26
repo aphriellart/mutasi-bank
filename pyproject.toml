@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Ubah mutasi rekening / e-statement bank Indonesia (BCA, Mandiri, BRI, BNI, ...) dari PDF/CSV/XLSX menjadi CSV, JSON, atau OFX."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "mutasi-bank contributors" }]
 keywords = ["bank statement", "mutasi rekening", "e-statement", "indonesia", "bca", "mandiri", "bri", "bni", "ofx", "parser"]
 classifiers = [
