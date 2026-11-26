@@ -22,7 +22,10 @@ def main(argv: list[str] | None = None) -> int:
                     "menjadi CSV, JSON, atau OFX.")
     p.add_argument("files", nargs="*", help="file mutasi (.pdf, .csv, .xlsx, .txt)")
     p.add_argument("-b", "--bank", help="paksa parser tertentu (lihat --list)")
-    p.add_argument("-p", "--password", help="password PDF e-statement")
+    p.add_argument("-p", "--password", nargs="?", const="?",
+                   help="password PDF e-statement; tulis -p saja untuk diketik tersembunyi")
+    p.add_argument("--anon-text", metavar="FILE",
+                   help="simpan teks hasil baca yang sudah dianonimkan (untuk lapor bug)")
     p.add_argument("-f", "--format", choices=sorted(WRITERS), help="format output (default dari ekstensi -o, atau csv)")
     p.add_argument("-o", "--output", help="file output (default: stdout)")
     p.add_argument("--check", action="store_true",
@@ -39,6 +42,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not a.files:
         p.error("butuh minimal satu file")
+
+    if a.password == "?":
+        import getpass
+        a.password = getpass.getpass("Password PDF: ")
+
+    if a.anon_text:
+        from .anon import anonymize
+        from .io import read_pdf_text
+        chunks = []
+        for f in a.files:
+            path = Path(f)
+            if path.suffix.lower() == ".pdf":
+                text = read_pdf_text(path, a.password)
+            else:
+                text = path.read_text(encoding="utf-8", errors="replace")
+            chunks.append(anonymize(text))
+        Path(a.anon_text).write_text("\n".join(chunks), encoding="utf-8")
+        print(f"teks anonim disimpan ke {a.anon_text}", file=sys.stderr)
 
     statements, problems = [], 0
     for f in a.files:

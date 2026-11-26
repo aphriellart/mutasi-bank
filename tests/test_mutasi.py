@@ -148,3 +148,23 @@ def test_pdf_roundtrip(tmp_path):
     assert st.bank == "bca"
     assert len(st.transactions) == 5
     assert st.validate() == []
+
+
+def test_anonymize_keeps_structure():
+    from mutasi.anon import anonymize
+    from mutasi import parse_text
+
+    src = (FX / "bca_estatement.txt").read_text()
+    anon = anonymize(src)
+    assert "BUDI" not in anon and "1234567890" not in anon and "ALFAMART" not in anon
+    assert "02/02 TRSF E-BANKING DB" in anon
+    assert "1,000,000.00" in anon            # 9,674,500.00 -> 1,000,000.00 keeps format
+    st = parse_text(anon)                     # structure still parses
+    assert st.bank == "bca" and len(st.transactions) == 5
+    assert st.transactions[0].date.year == 2026
+
+
+def test_cli_anon_text(tmp_path):
+    out = tmp_path / "anon.txt"
+    assert main([str(FX / "bca_estatement.txt"), "--anon-text", str(out), "-o", str(tmp_path / "x.csv")]) == 0
+    assert "TOKO ABC" not in out.read_text(encoding="utf-8")
